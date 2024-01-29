@@ -122,4 +122,153 @@ interface IRkOutputManager{
     @callflow(next={"*"})
     getHdrResolutionSupported(Display display, string mode) generates (Result error, uint32_t supported);
 
+    @callflow(next={"*"})
+    setSWBrightness(Display display, uint32_t value) generates (Result error);
+
+    @callflow(next={"*"})
+    getSWBrightness(Display display) generates (Result error, uint32_t brightness);
+
+    @callflow(next={"*"})
+    setSWContrast(Display display, uint32_t value) generates (Result error);
+
+    @callflow(next={"*"})
+    getSWContrast(Display display) generates (Result error, uint32_t contrast);
+
+    @callflow(next={"*"})
+    setSWSaturation(Display display, uint32_t value) generates (Result error);
+
+    @callflow(next={"*"})
+    getSWSaturation(Display display) generates (Result error, uint32_t saturation);
+
+    @callflow(next={"*"})
+    setSWHue(Display display, uint32_t value) generates (Result error);
+
+    @callflow(next={"*"})
+    getSWHue(Display display) generates (Result error, uint32_t hue);
+
+    @callflow(next={"*"})
+    setRGain(Display display, uint32_t value) generates (Result error);
+
+    @callflow(next={"*"})
+    getRGain(Display display) generates (Result error, uint32_t rgain);
+
+    @callflow(next={"*"})
+    setGGain(Display display, uint32_t value) generates (Result error);
+
+    @callflow(next={"*"})
+    getGGain(Display display) generates (Result error, uint32_t ggain);
+
+    @callflow(next={"*"})
+    setBGain(Display display, uint32_t value) generates (Result error);
+
+    @callflow(next={"*"})
+    getBGain(Display display) generates (Result error, uint32_t bgain);
+
+    @callflow(next={"*"})
+    setCscEnable(bool enable) generates (Result error);
+
+    @callflow(next={"*"})
+    setDciEnable(bool enable) generates (Result error);
+
+    @callflow(next={"*"})
+    setAcmEnable(bool enable) generates (Result error);
+
+    @callflow(next={"*"})
+    setPqEnable(bool enable) generates (Result error);
+
+    @callflow(next={"*"})
+    setBCSHMode(Display display, uint32_t index) generates (Result error);
+
+    @callflow(next={"*"})
+    setWhiteBalanceMode(Display display, uint32_t index) generates (Result error);
+
+    @callflow(next={"*"})
+    setAcmMode(Display display, uint32_t index) generates (Result error);
+
+    @callflow(next={"*"})
+    setDciMode(Display display, uint32_t index) generates (Result error);
+
+    @callflow(next={"*"})
+    setGammaMode(Display display, uint32_t index) generates (Result error);
+
+    @callflow(next={"*"})
+    set3DLutMode(Display display, uint32_t index) generates (Result error);
+
+    @callflow(next={"*"})
+    getBCSHMode(Display display) generates (Result error, uint32_t index);
+
+    @callflow(next={"*"})
+    getWhiteBalanceMode(Display display) generates (Result error, uint32_t index);
+
+    @callflow(next={"*"})
+    getAcmMode(Display display) generates (Result error, uint32_t index);
+
+    @callflow(next={"*"})
+    getDciMode(Display display) generates (Result error, uint32_t index);
+
+    @callflow(next={"*"})
+    getGammaMode(Display display) generates (Result error, uint32_t index);
+
+    @callflow(next={"*"})
+    get3DLutMode(Display display) generates (Result error, uint32_t index);
+
+    @callflow(next={"*"})
+    setPresetBcsh(Display display, uint32_t path, uint32_t index, uint32_t brightness, uint32_t contrast, uint32_t saturation, uint32_t hue) generates (Result error);
+
+    @callflow(next={"*"})
+    setPresetWhiteBalance(Display display, uint32_t path, uint32_t index, uint32_t rgain, uint32_t ggain, uint32_t bgain) generates (Result error);
+
+    @callflow(next={"*"})
+    setPresetGamma(Display display, uint32_t path, uint32_t index, uint32_t size, vec<uint16_t> r, vec<uint16_t> g, vec<uint16_t> b) generates (Result error);
+
+    @callflow(next={"*"})
+    setPreset3DLut(Display display, uint32_t path, uint32_t index, uint32_t size, vec<uint16_t> r, vec<uint16_t> g, vec<uint16_t> b) generates (Result error);
+
+    @callflow(next={"*"})
+    getPresetBcsh(Display display, uint32_t path, uint32_t index) generates (Result error, vec<uint32_t> bcsh);
+
+    @callflow(next={"*"})
+    getPresetWhiteBalance(Display display, uint32_t path, uint32_t index) generates (Result error, vec<uint32_t> rgbgain);
+
+    @callflow(next={"*"})
+    getPresetGamma(Display display, uint32_t path, uint32_t index) generates (Result error, vec<uint16_t> rgbarray);
+
+    @callflow(next={"*"})
+    getPreset3DLut(Display display, uint32_t path, uint32_t index) generates (Result error, vec<uint16_t> rgbarray);
+
+    @callflow(next={"*"})
+    setWhiteBalance(Display display, uint32_t rgain, uint32_t ggain, uint32_t bgain) generates (Result error);
+
+    @callflow(next={"*"})
+    set3DLutPath(Display display, string path) generates (Result error);
+
+    @callflow(next={"*"})
+    setSharpEnable(bool enable) generates (Result error);
+
+    @callflow(next={"*"})
+    getSharpMode(Display display) generates (Result error, uint32_t index);
+
+    @callflow(next={"*"})
+    setSharpMode(Display display, uint32_t index) generates (Result error);
+
+    @callflow(next={"*"})
+    getSharpPeakingGain(Display display) generates (Result error, uint32_t value);
+
+    @callflow(next={"*"})
+    setSharpPeakingGain(Display display, uint32_t value) generates (Result error);
+
+    @callflow(next={"*"})
+    setAiPqEnable(bool aisd, bool aisr) generates (Result error);
+
+    @callflow(next={"*"})
+    getPqEnable() generates (Result error, uint32_t ret);
+
+    @callflow(next={"*"})
+    getAcmEnable() generates (Result error, uint32_t ret);
+
+    @callflow(next={"*"})
+    getDciEnable() generates (Result error, uint32_t ret);
+
+    @callflow(next={"*"})
+    getSharpEnable() generates (Result error, uint32_t ret);
 };

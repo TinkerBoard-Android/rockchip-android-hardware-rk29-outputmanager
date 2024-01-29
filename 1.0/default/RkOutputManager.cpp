@@ -343,6 +343,538 @@ Return<Result> RkOutputManager::updateDispHeader()
     return res;
 }
 
+Return<Result> RkOutputManager::setSWBrightness(Display display, uint32_t value)
+{
+    mHwOutput->setSWBrightness(mHwOutput, display, value);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getSWBrightness(Display display, getSWBrightness_cb _hidl_cb)
+{
+    int bright;
+    int ret = mHwOutput->getSWBrightness(mHwOutput, display, &bright);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, bright);
+    ALOGV("%s:%d bright:%d ", __FUNCTION__, __LINE__, bright);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setSWContrast(Display display, uint32_t value)
+{
+    mHwOutput->setSWContrast(mHwOutput, display, value);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getSWContrast(Display display, getSWContrast_cb _hidl_cb)
+{
+    int contrast;
+    int ret = mHwOutput->getSWContrast(mHwOutput, display, &contrast);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, contrast);
+    ALOGV("%s:%d contrast:%d ", __FUNCTION__, __LINE__, contrast);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setSWSaturation(Display display, uint32_t value)
+{
+    mHwOutput->setSWSaturation(mHwOutput, display, value);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getSWSaturation(Display display, getSWSaturation_cb _hidl_cb)
+{
+    int saturation;
+    int ret = mHwOutput->getSWSaturation(mHwOutput, display, &saturation);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, saturation);
+    ALOGV("%s:%d saturation:%d ", __FUNCTION__, __LINE__, saturation);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setSWHue(Display display, uint32_t value)
+{
+    mHwOutput->setSWHue(mHwOutput, display, value);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getSWHue(Display display, getSWHue_cb _hidl_cb)
+{
+    int hue;
+    int ret = mHwOutput->getSWHue(mHwOutput, display, &hue);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, hue);
+    ALOGV("%s:%d hue:%d ", __FUNCTION__, __LINE__, hue);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setRGain(Display display, uint32_t value)
+{
+    mHwOutput->setRGain(mHwOutput, display, value);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getRGain(Display display, getRGain_cb _hidl_cb)
+{
+    int rgain;
+    int ret = mHwOutput->getRGain(mHwOutput, display, &rgain);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, rgain);
+    ALOGV("%s:%d rgain:%d ", __FUNCTION__, __LINE__, rgain);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setGGain(Display display, uint32_t value)
+{
+    mHwOutput->setGGain(mHwOutput, display, value);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getGGain(Display display, getGGain_cb _hidl_cb)
+{
+    int ggain;
+    int ret = mHwOutput->getGGain(mHwOutput, display, &ggain);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, ggain);
+    ALOGV("%s:%d ggain:%d ", __FUNCTION__, __LINE__, ggain);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setBGain(Display display, uint32_t value)
+{
+    mHwOutput->setBGain(mHwOutput, display, value);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getBGain(Display display, getBGain_cb _hidl_cb)
+{
+    int bgain;
+    int ret = mHwOutput->getBGain(mHwOutput, display, &bgain);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, bgain);
+    ALOGV("%s:%d bgain:%d ", __FUNCTION__, __LINE__, bgain);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setCscEnable(bool enable)
+{
+    mHwOutput->setCscEnable(mHwOutput, enable);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setDciEnable(bool enable)
+{
+    mHwOutput->setDciEnable(mHwOutput, enable);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setAcmEnable(bool enable)
+{
+    mHwOutput->setAcmEnable(mHwOutput, enable);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setPqEnable(bool enable)
+{
+    mHwOutput->setPqEnable(mHwOutput, enable);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setBCSHMode(Display display, uint32_t index)
+{
+    mHwOutput->setBCSHMode(mHwOutput, display, index);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setWhiteBalanceMode(Display display, uint32_t index)
+{
+    mHwOutput->setWhiteBalanceMode(mHwOutput, display, index);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setAcmMode(Display display, uint32_t index)
+{
+    mHwOutput->setAcmMode(mHwOutput, display, index);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setDciMode(Display display, uint32_t index)
+{
+    mHwOutput->setDciMode(mHwOutput, display, index);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setGammaMode(Display display, uint32_t index)
+{
+    mHwOutput->setGammaMode(mHwOutput, display, index);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::set3DLutMode(Display display, uint32_t index)
+{
+    mHwOutput->set3DLutMode(mHwOutput, display, index);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getBCSHMode(Display display, getBCSHMode_cb _hidl_cb)
+{
+    int index;
+    int ret = mHwOutput->getBCSHMode(mHwOutput, display, &index);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, index);
+    ALOGV("%s:%d index:%d ", __FUNCTION__, __LINE__, index);
+    return Void();
+}
+
+Return<void> RkOutputManager::getWhiteBalanceMode(Display display, getWhiteBalanceMode_cb _hidl_cb)
+{
+    int index;
+    int ret = mHwOutput->getWhiteBalanceMode(mHwOutput, display, &index);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, index);
+    ALOGV("%s:%d index:%d ", __FUNCTION__, __LINE__, index);
+    return Void();
+}
+
+Return<void> RkOutputManager::getAcmMode(Display display, getAcmMode_cb _hidl_cb)
+{
+    int index;
+    int ret = mHwOutput->getAcmMode(mHwOutput, display, &index);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, index);
+    ALOGV("%s:%d index:%d ", __FUNCTION__, __LINE__, index);
+    return Void();
+}
+
+Return<void> RkOutputManager::getDciMode(Display display, getDciMode_cb _hidl_cb)
+{
+    int index;
+    int ret = mHwOutput->getDciMode(mHwOutput, display, &index);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, index);
+    ALOGV("%s:%d index:%d ", __FUNCTION__, __LINE__, index);
+    return Void();
+}
+
+Return<void> RkOutputManager::getGammaMode(Display display, getGammaMode_cb _hidl_cb)
+{
+    int index;
+    int ret = mHwOutput->getGammaMode(mHwOutput, display, &index);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, index);
+    ALOGV("%s:%d index:%d ", __FUNCTION__, __LINE__, index);
+    return Void();
+}
+
+Return<void> RkOutputManager::get3DLutMode(Display display, get3DLutMode_cb _hidl_cb)
+{
+    int index;
+    int ret = mHwOutput->get3DLutMode(mHwOutput, display, &index);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, index);
+    ALOGV("%s:%d index:%d ", __FUNCTION__, __LINE__, index);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setPresetBcsh(Display display, uint32_t path, uint32_t index, uint32_t brightness, uint32_t contrast, uint32_t saturation, uint32_t hue)
+{
+    Result res = Result::UNKNOWN;
+    int ret = 0;
+    ret = mHwOutput->setPresetBcsh(mHwOutput, display, path, index, brightness, contrast, saturation, hue);
+    if (ret == 0)
+        res = Result::OK;
+    return res;
+}
+
+Return<Result> RkOutputManager::setPresetWhiteBalance(Display display, uint32_t path, uint32_t index, uint32_t rgain, uint32_t ggain, uint32_t bgain)
+{
+    Result res = Result::UNKNOWN;
+    int ret = 0;
+    ret = mHwOutput->setPresetWhiteBalance(mHwOutput, display, path, index, rgain, ggain, bgain);
+    if (ret == 0)
+        res = Result::OK;
+    return res;
+}
+
+Return<Result> RkOutputManager::setPresetGamma(Display display, uint32_t path, uint32_t index, uint32_t size, const hidl_vec<uint16_t>& r, const hidl_vec<uint16_t>& g, const hidl_vec<uint16_t>& b)
+{
+    uint16_t red[size];
+    uint16_t green[size];
+    uint16_t blue[size];
+    Result res = Result::UNKNOWN;
+    int ret = 0;
+
+    for (uint32_t i=0;i<size;i++){
+        red[i] = r[i];
+        green[i] = g[i];
+        blue[i] = b[i];
+    }
+
+    ret = mHwOutput->setPresetGamma(mHwOutput, display, path, index, size, red, green, blue);
+    if (ret == 0)
+        res = Result::OK;
+    return res;
+}
+
+Return<Result> RkOutputManager::setPreset3DLut(Display display, uint32_t path, uint32_t index, uint32_t size, const hidl_vec<uint16_t>& r, const hidl_vec<uint16_t>& g, const hidl_vec<uint16_t>& b)
+{
+    uint16_t red[size];
+    uint16_t green[size];
+    uint16_t blue[size];
+    Result res = Result::UNKNOWN;
+    int ret = 0;
+
+    for (uint32_t i=0;i<size;i++){
+        red[i] = r[i];
+        green[i] = g[i];
+        blue[i] = b[i];
+    }
+
+    ret = mHwOutput->setPreset3DLut(mHwOutput, display, path, index, size, red, green, blue);
+    if (ret == 0)
+        res = Result::OK;
+    return res;
+}
+
+Return<void> RkOutputManager::getPresetBcsh(Display display, uint32_t path, uint32_t index, getPresetBcsh_cb _hidl_cb)
+{
+    uint32_t brightness, contrast, saturation, hue;
+    int ret = mHwOutput->getPresetBcsh(mHwOutput, display, path, index, &brightness, &contrast, &saturation, &hue);
+    hidl_vec<uint32_t> hidl_bcsh;
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0) {
+        res = Result::OK;
+        hidl_bcsh.resize(4);
+        hidl_bcsh[0] = brightness;
+		hidl_bcsh[1] = contrast;
+		hidl_bcsh[2] = saturation;
+		hidl_bcsh[3] = hue;
+    }
+
+    ALOGV("%s:%d bcsh:%d %d %d %d", __FUNCTION__, __LINE__, hidl_bcsh[0], hidl_bcsh[1], hidl_bcsh[2], hidl_bcsh[3]);
+    _hidl_cb(res, hidl_bcsh);
+    return Void();
+}
+
+Return<void> RkOutputManager::getPresetWhiteBalance(Display display, uint32_t path, uint32_t index, getPresetWhiteBalance_cb _hidl_cb)
+{
+    uint32_t rgain, ggain, bgain;
+    int ret = mHwOutput->getPresetWhiteBalance(mHwOutput, display, path, index, &rgain, &ggain, &bgain);
+    hidl_vec<uint32_t> hidl_rgbgain;
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0) {
+        res = Result::OK;
+        hidl_rgbgain.resize(3);
+        hidl_rgbgain[0] = rgain;
+		hidl_rgbgain[1] = ggain;
+		hidl_rgbgain[2] = bgain;
+    }
+
+    ALOGV("%s:%d rgb gain:%d %d %d", __FUNCTION__, __LINE__, hidl_rgbgain[0], hidl_rgbgain[1], hidl_rgbgain[2]);
+    _hidl_cb(res, hidl_rgbgain);
+    return Void();
+}
+
+Return<void> RkOutputManager::getPresetGamma(Display display, uint32_t path, uint32_t index, getPresetGamma_cb _hidl_cb)
+{
+    uint16_t red[1024];
+    uint16_t green[1024];
+    uint16_t blue[1024];
+    uint32_t size;
+    int ret = mHwOutput->getPresetGamma(mHwOutput, display, path, index, &size, red, green, blue);
+    hidl_vec<uint16_t> hidl_gamma;
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0) {
+        res = Result::OK;
+        hidl_gamma.resize(size * 3);
+		for (int i = 0; i < 1024; i++) {
+			hidl_gamma[i] = red[i];
+			hidl_gamma[1024 + i] = green[i];
+			hidl_gamma[2*1024 + i] = blue[i];
+		}
+    }
+    _hidl_cb(res, hidl_gamma);
+    return Void();
+}
+
+Return<void> RkOutputManager::getPreset3DLut(Display display, uint32_t path, uint32_t index, getPreset3DLut_cb _hidl_cb)
+{
+    uint16_t red[4913];
+    uint16_t green[4913];
+    uint16_t blue[4913];
+    uint32_t size;
+    int ret = mHwOutput->getPreset3DLut(mHwOutput, display, path, index, &size, red, green, blue);
+    hidl_vec<uint16_t> hidl_3d_lut;
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0) {
+        res = Result::OK;
+        hidl_3d_lut.resize(size * 3);
+		for (int i = 0; i < 4913; i++) {
+			hidl_3d_lut[i] = red[i];
+			hidl_3d_lut[4913 + i] = green[i];
+			hidl_3d_lut[2*4913 + i] = blue[i];
+		}
+    }
+    _hidl_cb(res, hidl_3d_lut);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setWhiteBalance(Display display, uint32_t rgain, uint32_t ggain, uint32_t bgain)
+{
+    mHwOutput->setWhiteBalance(mHwOutput, display, rgain, ggain, bgain);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::set3DLutPath(Display display, const hidl_string& path)
+{
+    std::string pathStd(path.c_str());
+    mHwOutput->set3DLutPath(mHwOutput, display, pathStd.c_str());
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setSharpEnable( bool enable)
+{
+    mHwOutput->setSharpEnable(mHwOutput, enable);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getSharpMode(Display display, getSharpMode_cb _hidl_cb)
+{
+    int index;
+    int ret = mHwOutput->getSharpMode(mHwOutput, display, &index);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, index);
+    ALOGV("%s:%d index:%d ", __FUNCTION__, __LINE__, index);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setSharpMode(Display display, uint32_t index)
+{
+    mHwOutput->setSharpMode(mHwOutput, display, index);
+    return Result::OK;
+}
+
+Return<Result> RkOutputManager::setAiPqEnable(bool aisd, bool aisr)
+{
+    mHwOutput->setAiPqEnable(mHwOutput, aisd, aisr);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getSharpPeakingGain(Display display, getSharpPeakingGain_cb _hidl_cb)
+{
+    int value;
+    int ret = mHwOutput->getSharpPeakingGain(mHwOutput, display, &value);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, value);
+    ALOGV("%s:%d value:%d ", __FUNCTION__, __LINE__, value);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setSharpPeakingGain(Display display, uint32_t value)
+{
+    mHwOutput->setSharpPeakingGain(mHwOutput, display, value);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getPqEnable(getPqEnable_cb _hidl_cb)
+{
+    int ret = mHwOutput->getPqEnable(mHwOutput);
+    Result res = Result::OK;
+    _hidl_cb(res, ret);
+    ALOGV("%s:%d ret:%d ", __FUNCTION__, __LINE__, ret);
+    return Void();
+}
+
+Return<void> RkOutputManager::getAcmEnable(getAcmEnable_cb _hidl_cb)
+{
+    int ret = mHwOutput->getAcmEnable(mHwOutput);
+    Result res = Result::OK;
+    _hidl_cb(res, ret);
+    ALOGV("%s:%d ret:%d ", __FUNCTION__, __LINE__, ret);
+    return Void();
+}
+
+Return<void> RkOutputManager::getDciEnable(getDciEnable_cb _hidl_cb)
+{
+    int ret = mHwOutput->getDciEnable(mHwOutput);
+    Result res = Result::OK;
+    _hidl_cb(res, ret);
+    ALOGV("%s:%d ret:%d ", __FUNCTION__, __LINE__, ret);
+    return Void();
+}
+
+Return<void> RkOutputManager::getSharpEnable(getSharpEnable_cb _hidl_cb)
+{
+    int ret = mHwOutput->getSharpEnable(mHwOutput);
+    Result res = Result::OK;
+    _hidl_cb(res, ret);
+    ALOGV("%s:%d ret:%d ", __FUNCTION__, __LINE__, ret);
+    return Void();
+}
+
 Return<void> RkOutputManager::saveConfig()
 {
     mHwOutput->saveConfig(mHwOutput);
