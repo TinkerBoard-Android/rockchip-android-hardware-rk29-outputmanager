@@ -127,6 +127,10 @@ struct RkOutputManager : public IRkOutputManager {
     Return<void> getAcmEnable(getAcmEnable_cb _hidl_cb) override;
     Return<void> getDciEnable(getDciEnable_cb _hidl_cb) override;
     Return<void> getSharpEnable(getSharpEnable_cb _hidl_cb) override;
+    Return<Result> setHdcpEnable(Display display, bool enable) override;
+    Return<void> getHdcpEnableStatus(Display display, getHdcpEnableStatus_cb _hidl_cb) override;
+    Return<Result> setHdcpType(Display display, uint32_t type) override;
+    Return<void> getHdcpEncryptedStatus(Display display, getHdcpEncryptedStatus_cb _hidl_cb) override;
 private:
     hw_output_device* mHwOutput;
 };

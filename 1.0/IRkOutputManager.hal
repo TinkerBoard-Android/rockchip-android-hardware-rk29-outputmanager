@@ -271,4 +271,16 @@ interface IRkOutputManager{
 
     @callflow(next={"*"})
     getSharpEnable() generates (Result error, uint32_t ret);
+
+    @callflow(next={"*"})
+    setHdcpEnable(Display display, bool enable) generates (Result error);
+
+    @callflow(next={"*"})
+    getHdcpEnableStatus(Display display) generates (Result error, uint32_t status);
+
+    @callflow(next={"*"})
+    setHdcpType(Display display, uint32_t type) generates (Result error);
+
+    @callflow(next={"*"})
+    getHdcpEncryptedStatus(Display display) generates (Result error, uint32_t status);
 };

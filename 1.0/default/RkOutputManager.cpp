@@ -875,6 +875,46 @@ Return<void> RkOutputManager::getSharpEnable(getSharpEnable_cb _hidl_cb)
     return Void();
 }
 
+Return<Result> RkOutputManager::setHdcpEnable(Display display, bool enable)
+{
+    mHwOutput->setHdcpEnable(mHwOutput, display, enable);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getHdcpEnableStatus(Display display, getHdcpEnableStatus_cb _hidl_cb)
+{
+    int status;
+    int ret = mHwOutput->getHdcpEnableStatus(mHwOutput, display, &status);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, status);
+    ALOGV("%s:%d status:%d ", __FUNCTION__, __LINE__, status);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setHdcpType(Display display, uint32_t type)
+{
+    mHwOutput->setHdcpType(mHwOutput, display, type);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getHdcpEncryptedStatus(Display display, getHdcpEncryptedStatus_cb _hidl_cb)
+{
+    int status;
+    int ret = mHwOutput->getHdcpEncryptedStatus(mHwOutput, display, &status);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, status);
+    ALOGV("%s:%d status:%d ", __FUNCTION__, __LINE__, status);
+    return Void();
+}
+
 Return<void> RkOutputManager::saveConfig()
 {
     mHwOutput->saveConfig(mHwOutput);
