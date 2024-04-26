@@ -124,6 +124,7 @@ struct RkOutputManager : public IRkOutputManager {
     Return<Result> setSharpPeakingGain(Display display, uint32_t value) override;
     Return<Result> setAiPqEnable(bool aisd, bool aisr) override;
     Return<void> getPqEnable(getPqEnable_cb _hidl_cb) override;
+    Return<void> getCscEnable(getCscEnable_cb _hidl_cb) override;
     Return<void> getAcmEnable(getAcmEnable_cb _hidl_cb) override;
     Return<void> getDciEnable(getDciEnable_cb _hidl_cb) override;
     Return<void> getSharpEnable(getSharpEnable_cb _hidl_cb) override;
@@ -131,6 +132,8 @@ struct RkOutputManager : public IRkOutputManager {
     Return<void> getHdcpEnableStatus(Display display, getHdcpEnableStatus_cb _hidl_cb) override;
     Return<Result> setHdcpType(Display display, uint32_t type) override;
     Return<void> getHdcpEncryptedStatus(Display display, getHdcpEncryptedStatus_cb _hidl_cb) override;
+    Return<Result> setDviStatus(Display display, uint32_t value) override;
+    Return<void> getDviStatus(Display display, getDviStatus_cb _hidl_cb) override;
 private:
     hw_output_device* mHwOutput;
 };

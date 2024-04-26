@@ -264,6 +264,9 @@ interface IRkOutputManager{
     getPqEnable() generates (Result error, uint32_t ret);
 
     @callflow(next={"*"})
+    getCscEnable() generates (Result error, uint32_t ret);
+
+    @callflow(next={"*"})
     getAcmEnable() generates (Result error, uint32_t ret);
 
     @callflow(next={"*"})
@@ -283,4 +286,10 @@ interface IRkOutputManager{
 
     @callflow(next={"*"})
     getHdcpEncryptedStatus(Display display) generates (Result error, uint32_t status);
+
+    @callflow(next={"*"})
+    setDviStatus(Display display, uint32_t value) generates (Result error);
+
+    @callflow(next={"*"})
+    getDviStatus(Display display) generates (Result error, uint32_t value);
 };

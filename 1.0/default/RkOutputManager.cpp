@@ -848,6 +848,15 @@ Return<void> RkOutputManager::getPqEnable(getPqEnable_cb _hidl_cb)
     return Void();
 }
 
+Return<void> RkOutputManager::getCscEnable(getCscEnable_cb _hidl_cb)
+{
+    int ret = mHwOutput->getCscEnable(mHwOutput);
+    Result res = Result::OK;
+    _hidl_cb(res, ret);
+    ALOGV("%s:%d ret:%d ", __FUNCTION__, __LINE__, ret);
+    return Void();
+}
+
 Return<void> RkOutputManager::getAcmEnable(getAcmEnable_cb _hidl_cb)
 {
     int ret = mHwOutput->getAcmEnable(mHwOutput);
@@ -912,6 +921,26 @@ Return<void> RkOutputManager::getHdcpEncryptedStatus(Display display, getHdcpEnc
 
     _hidl_cb(res, status);
     ALOGV("%s:%d status:%d ", __FUNCTION__, __LINE__, status);
+    return Void();
+}
+
+Return<Result> RkOutputManager::setDviStatus(Display display, uint32_t value)
+{
+    mHwOutput->setDviStatus(mHwOutput, display, value);
+    return Result::OK;
+}
+
+Return<void> RkOutputManager::getDviStatus(Display display, getDviStatus_cb _hidl_cb)
+{
+    int value;
+    int ret = mHwOutput->getDviStatus(mHwOutput, display, &value);
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0)
+        res = Result::OK;
+
+    _hidl_cb(res, value);
+    ALOGV("%s:%d value:%d ", __FUNCTION__, __LINE__, value);
     return Void();
 }
 
