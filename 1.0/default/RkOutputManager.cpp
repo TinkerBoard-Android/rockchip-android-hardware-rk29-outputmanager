@@ -813,9 +813,9 @@ Return<Result> RkOutputManager::setSharpMode(Display display, uint32_t index)
     return Result::OK;
 }
 
-Return<Result> RkOutputManager::setAiPqEnable(bool aisd, bool aisr)
+Return<Result> RkOutputManager::setAiPqEnable(bool aisd, bool aisr, bool aimemc, bool aidc)
 {
-    mHwOutput->setAiPqEnable(mHwOutput, aisd, aisr);
+    mHwOutput->setAiPqEnable(mHwOutput, aisd, aisr, aimemc, aidc);
     return Result::OK;
 }
 
@@ -845,6 +845,28 @@ Return<void> RkOutputManager::getPqEnable(getPqEnable_cb _hidl_cb)
     Result res = Result::OK;
     _hidl_cb(res, ret);
     ALOGV("%s:%d ret:%d ", __FUNCTION__, __LINE__, ret);
+    return Void();
+}
+
+Return<void> RkOutputManager::getAiPqEnable(getAiPqEnable_cb _hidl_cb)
+{
+    bool aisd = false;
+    bool aisr = false;
+    bool aimemc = false;
+    bool aidc = false;
+    int ret = mHwOutput->getAiPqEnable(mHwOutput, &aisd, &aisr, &aimemc, &aidc);
+    hidl_vec<bool> hidl_ret;
+    Result res = Result::UNKNOWN;
+
+    if (ret == 0) {
+        res = Result::OK;
+        hidl_ret.resize(4);
+        hidl_ret[0] = aisd;
+        hidl_ret[1] = aisr;
+        hidl_ret[2] = aimemc;
+        hidl_ret[3] = aidc;
+    }
+    _hidl_cb(res, hidl_ret);
     return Void();
 }
 

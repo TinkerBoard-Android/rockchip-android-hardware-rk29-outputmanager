@@ -258,10 +258,13 @@ interface IRkOutputManager{
     setSharpPeakingGain(Display display, uint32_t value) generates (Result error);
 
     @callflow(next={"*"})
-    setAiPqEnable(bool aisd, bool aisr) generates (Result error);
+    setAiPqEnable(bool aisd, bool aisr, bool aimemc, bool aidc) generates (Result error);
 
     @callflow(next={"*"})
     getPqEnable() generates (Result error, uint32_t ret);
+
+    @callflow(next={"*"})
+    getAiPqEnable() generates (Result error, vec<bool> ret);
 
     @callflow(next={"*"})
     getCscEnable() generates (Result error, uint32_t ret);

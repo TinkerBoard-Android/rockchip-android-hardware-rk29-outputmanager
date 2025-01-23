@@ -122,8 +122,9 @@ struct RkOutputManager : public IRkOutputManager {
     Return<Result> setSharpMode(Display display, uint32_t index) override;
     Return<void> getSharpPeakingGain(Display display, getSharpPeakingGain_cb _hidl_cb) override;
     Return<Result> setSharpPeakingGain(Display display, uint32_t value) override;
-    Return<Result> setAiPqEnable(bool aisd, bool aisr) override;
+    Return<Result> setAiPqEnable(bool aisd, bool aisr, bool aimemc, bool aidc) override;
     Return<void> getPqEnable(getPqEnable_cb _hidl_cb) override;
+    Return<void> getAiPqEnable(getAiPqEnable_cb _hidl_cb) override;
     Return<void> getCscEnable(getCscEnable_cb _hidl_cb) override;
     Return<void> getAcmEnable(getAcmEnable_cb _hidl_cb) override;
     Return<void> getDciEnable(getDciEnable_cb _hidl_cb) override;
