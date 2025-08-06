@@ -21,6 +21,7 @@
 #include <hidl/LegacySupport.h>
 #include <sched.h>
 #include <binder/ProcessState.h>
+#include <android/binder_process.h>
 using android::sp;
 
 // Generated HIDL files
@@ -31,8 +32,8 @@ using android::hardware::defaultPassthroughServiceImplementation;
 int main() {
     ALOGD("***************defaultPassthroughServiceImplementation IRkOutputManager ******");
     android::ProcessState::initWithDriver("/dev/vndbinder");
-    android::ProcessState::self()->setThreadPoolMaxThreadCount(4);
-    android::ProcessState::self()->startThreadPool();
+    ABinderProcess_setThreadPoolMaxThreadCount(4);
+    ABinderProcess_startThreadPool();
     struct sched_param param = {0};
     param.sched_priority = 2;
     if (sched_setscheduler(0, SCHED_FIFO | SCHED_RESET_ON_FORK,

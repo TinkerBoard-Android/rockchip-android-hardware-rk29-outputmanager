@@ -45,6 +45,7 @@ cc_binary {
         "libhardware",
         "libhidlbase",
         "libbinder",
+        "libbinder_ndk",
         "rockchip.hardware.outputmanager@1.0",
     ],
 
